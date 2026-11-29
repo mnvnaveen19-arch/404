@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0809">
+  <meta name="description" content="FREQUENCY 40.4: THE DEAD AIR ARCHIVE — Living harbor chart and missing-route signal receiver for vanished coastal station HAX-404.">
+  <title>HAX-404 // Living Harbor Chart — Frequency 40.4</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0809'/%3E%3Crect x='3' y='3' width='58' height='58' rx='10' fill='none' stroke='%23D4A359' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23D4A359' stroke-opacity='0.35' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3Cpath d='M8 32 H18 L24 19 L31 45 L38 24 L43 32 H56' fill='none' stroke='%23D4A359' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23D9383A'/%3E%3C/svg%3E">
+  <link rel="alternate icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body class="page-home" data-page="home">
+  <a class="skip-link" href="#main-content">Skip to Harbor Chart</a>
+
+  <header class="top-bar" id="top">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <span class="status-pill status-pill--live">
+          <span class="rec-dot" aria-hidden="true"></span>
+          STATION HAX-404 // ONLINE
+        </span>
+        <span class="station-sub">Coastal Weather &amp; Numbers Relay</span>
+      </div>
+
+      <nav class="home-nav" aria-label="Primary station navigation">
+        <a href="#archive">Archive</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="telemetry-pills">
+        <div class="archive-counter" aria-label="Logged transmissions progress">
+          <span class="counter-label">LOGGED TRANSMISSIONS:</span>
+          <strong class="counter-value" id="home-logged-count">0/6</strong>
+          <span class="sector-pips" id="home-sector-pips" aria-hidden="true">
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container home-main" tabindex="-1">
+    <section class="hero-chassis receiver-chassis" aria-labelledby="hero-title">
+      <span class="screw screw--tl" aria-hidden="true"></span>
+      <span class="screw screw--tr" aria-hidden="true"></span>
+      <span class="screw screw--bl" aria-hidden="true"></span>
+      <span class="screw screw--br" aria-hidden="true"></span>
+
+      <div class="chassis-header">
+        <span class="silkscreen">LIVING HARBOR CHART // PORT TERMINAL</span>
+        <span class="silkscreen silkscreen--amber">REF: 40.4 MHz EMERGENCY CARRIER</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">404 HACKATHON // HAUNTED: THE LAST TRANSMISSION</p>
+          <h1 id="hero-title" class="hero-title">FREQUENCY 40.4:<br>THE DEAD AIR ARCHIVE</h1>
+          <p class="hero-lead">
+            Coastal weather and numbers station <strong>HAX-404</strong> went silent during a winter squall in 1978.
+            Its harbor chart remains open on Earth—but anyone drifting onto an uncharted URL intercepts the vanished
+            analog receiver tuned to the ghost carrier left behind.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/sector-9/lost-ship">Intercept Dead Air (/sector-9/lost-ship) ↗</a>
+            <a class="btn btn-secondary" href="/404">Open Default 40.4 FM Beacon</a>
+          </div>
+        </div>
+
+        <aside class="hero-briefing" aria-label="Receiver capabilities summary">
+          <h2 class="panel-heading">INTERCEPT PROTOCOL</h2>
+          <ul class="protocol-list">
+            <li><span class="mono-tag">HASH</span> Every missing pathname hashes deterministically into a frequency between <code>88.1</code> and <code>107.9 FM</code>.</li>
+            <li><span class="mono-tag">6/6</span> Six final broadcasts haunt distinct FM sectors; discoveries persist in <code>localStorage</code>.</li>
+            <li><span class="mono-tag">AUDIO</span> Zero external MP3s—pink-noise static, carrier hum, Morse pings, and dial detents synthesized live via Web Audio.</li>
+            <li><span class="mono-tag">40.4</span> Secret distress beacon at <code>40.4 FM</code> or <code>S</code>, plus a Wayfarer Logbook, <code>EN/ES/JA</code> wayfinding, and offline support.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="archive" class="section-chassis receiver-chassis" aria-labelledby="archive-title">
+      <span class="screw screw--tl" aria-hidden="true"></span>
+      <span class="screw screw--tr" aria-hidden="true"></span>
+      <span class="screw screw--bl" aria-hidden="true"></span>
+      <span class="screw screw--br" aria-hidden="true"></span>
+
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">JUDGE TEST BENCH &amp; UNCHARTED COORDINATES</p>
+          <h2 id="archive-title" class="section-title">Known Dead-Air Coordinates</h2>
+          <p class="section-desc">
+            Select any uncharted link below to trigger a genuine HTTP 404 interception on <code>404.html</code>.
+            The six sector routes below map deterministically across all six archived transmissions.
+          </p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="reset-archive-btn">Reset Log (0/6)</button>
+      </div>
+
+      <div class="route-grid" role="list">
+        <a class="route-card" href="/sector-9/lost-ship" data-sector="0" role="listitem">
+          <span class="route-sector">SECTOR 01 • 88.4 FM</span>
+          <strong class="route-path">/sector-9/lost-ship</strong>
+          <span class="route-hint">Harbor Bar Pilot Cutter #4 — radar ghost inbound</span>
+        </a>
+        <a class="route-card" href="/cipher/night-shift" data-sector="1" role="listitem">
+          <span class="route-sector">SECTOR 02 • 92.4 FM</span>
+          <strong class="route-path">/cipher/night-shift</strong>
+          <span class="route-hint">Night Shift Reel B-09 — unmanned numbers relay</span>
+        </a>
+        <a class="route-card" href="/deep-sea/repeater-7" data-sector="2" role="listitem">
+          <span class="route-sector">SECTOR 03 • 97.5 FM</span>
+          <strong class="route-path">/deep-sea/repeater-7</strong>
+          <span class="route-hint">Abyssal Trench Cable HAX-C — 3-second echo</span>
+        </a>
+        <a class="route-card" href="/tidal-weir/k-12" data-sector="3" role="listitem">
+          <span class="route-sector">SECTOR 04 • 99.3 FM</span>
+          <strong class="route-path">/tidal-weir/k-12</strong>
+          <span class="route-hint">St. Jude Tidal Weir K-12 — nineteen-hour ebb tide</span>
+        </a>
+        <a class="route-card" href="/squall/barometer-zero" data-sector="4" role="listitem">
+          <span class="route-sector">SECTOR 05 • 104.3 FM</span>
+          <strong class="route-path">/squall/barometer-zero</strong>
+          <span class="route-hint">Upper-Air Sonde-11 — salt spray at 14,000 ft</span>
+        </a>
+        <a class="route-card" href="/cape-ashes/lighthouse" data-sector="5" role="listitem">
+          <span class="route-sector">SECTOR 06 • 107.9 FM</span>
+          <strong class="route-path">/cape-ashes/lighthouse</strong>
+          <span class="route-hint">Cape Ashes Fresnel Tower IV — fog lamp reply</span>
+        </a>
+      </div>
+
+      <div class="diagnostic-strip">
+        <div class="diagnostic-links">
+          <span class="diag-label">COMPLIANCE &amp; EDGE TESTS:</span>
+          <a class="btn btn-secondary btn-sm" href="/abotu">Typo Recovery: /abotu</a>
+          <a class="btn btn-secondary btn-sm" href="/old/archve">Nested Typo: /old/archve</a>
+          <a class="btn btn-secondary btn-sm" href="/a/b/c/missing">Nested Depth: /a/b/c/missing</a>
+          <a class="btn btn-secondary btn-sm" href="/404">Default Path: /404</a>
+        </div>
+
+        <form class="custom-route-form" id="custom-route-form">
+          <label for="custom-route-input" class="diag-label">TEST CUSTOM PATHNAME:</label>
+          <div class="custom-route-controls">
+            <input id="custom-route-input" type="text" placeholder="/lighthouse/signal-lost" autocomplete="off" spellcheck="false" aria-label="Custom broken URL path to test">
+            <button type="submit" class="btn btn-primary btn-sm">Transmit ↗</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="about" class="section-chassis receiver-chassis" aria-labelledby="about-title">
+      <span class="screw screw--tl" aria-hidden="true"></span>
+      <span class="screw screw--tr" aria-hidden="true"></span>
+      <span class="screw screw--bl" aria-hidden="true"></span>
+      <span class="screw screw--br" aria-hidden="true"></span>
+
+      <p class="eyebrow">ARCHITECTURE &amp; CRAFT</p>
+      <h2 id="about-title" class="section-title">About Station HAX-404</h2>
+      <div class="two-col-prose">
+        <p>
+          Built as a zero-dependency static application for the 404 Hackathon, <strong>Frequency 40.4</strong> turns a
+          broken link from a dead end into a tactile instrument. Every detail—from the FNV-1a URL-to-frequency hash and
+          Levenshtein route recovery to the high-DPI canvas oscilloscope, Canvas PNG card exporter, offline service
+          worker, and Web Audio heterodyne engine—runs natively in vanilla HTML, CSS, and JavaScript.
+        </p>
+        <p>
+          Visitors who have no interest in tuning are never trapped: every 404 page leads with unmistakable
+          Page-Not-Found orientation in three languages (<code>EN</code>, <code>ES</code>, <code>JA</code>), smart typo
+          recovery for <code>/</code>, <code>/archive</code>, <code>/about</code>, and <code>/contact</code>, one-click
+          <code>AUTO-TUNE TO SIGNAL</code>, full keyboard tuning, and persistent <code>Back to Earth (Home)</code> links.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="section-chassis receiver-chassis" aria-labelledby="contact-title">
+      <span class="screw screw--tl" aria-hidden="true"></span>
+      <span class="screw screw--tr" aria-hidden="true"></span>
+      <span class="screw screw--bl" aria-hidden="true"></span>
+      <span class="screw screw--br" aria-hidden="true"></span>
+
+      <p class="eyebrow">HARBOR MASTER RELAY</p>
+      <h2 id="contact-title" class="section-title">Contact &amp; Wayfarer Logbook</h2>
+      <p class="section-desc">
+        Reached via Smart Route Recovery or Harbor navigation. Notes stamped by lost visitors on <code>404.html</code>
+        also appear in the Harbor Relay log below.
+      </p>
+      <div class="contact-strip">
+        <div class="contact-card">
+          <span class="silkscreen">RELAY CALLSIGN</span>
+          <strong>HAX-404 // PORT DESK</strong>
+          <span>Watch Hours: 00:00 – 24:00 UTC</span>
+        </div>
+        <div class="contact-card">
+          <span class="silkscreen">VALID CHART ROUTES</span>
+          <strong>/, /archive, /about, /contact</strong>
+          <span>Protected by Levenshtein recovery on 404</span>
+        </div>
+        <div class="contact-card">
+          <span class="silkscreen">SECRET FREQUENCY</span>
+          <strong>40.4 MHz FM (or [S] key)</strong>
+          <span>Plus loose bottom-right chassis screw</span>
+        </div>
+      </div>
+
+      <div class="home-guestbook-wrap">
+        <h3 class="panel-heading">RECENT NOTES FROM DEAD AIR</h3>
+        <ul class="guestbook-list" id="home-guestbook-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a class="btn btn-secondary btn-sm" href="#top">↑ Return to Harbor Top</a>
+      <span class="footer-note">HAX-404 Dead Air Archive • Zero-Dependency Static Build</span>
+      <a class="btn btn-primary btn-sm" href="/sector-9/lost-ship">Test 404 Receiver ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

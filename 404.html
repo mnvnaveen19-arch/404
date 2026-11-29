@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0809">
+  <meta name="description" content="404 Page Not Found — You have intercepted Frequency 40.4: The Dead Air Archive of vanished coastal station HAX-404.">
+  <title>404 — SIGNAL LOST // FREQUENCY 40.4: THE DEAD AIR ARCHIVE</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0809'/%3E%3Crect x='3' y='3' width='58' height='58' rx='10' fill='none' stroke='%23D4A359' stroke-opacity='0.45' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23D4A359' stroke-opacity='0.35' stroke-width='1.5' stroke-dasharray='4 3'/%3E%3Cpath d='M8 32 H18 L24 19 L31 45 L38 24 L43 32 H56' fill='none' stroke='%23D4A359' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23D9383A'/%3E%3C/svg%3E">
+  <link rel="alternate icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body class="page-404" data-page="404">
+  <a class="skip-link" id="skip-to-main" href="#main-content">Skip to Receiver Console</a>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="not-found-banner">
+        <span class="status-pill status-pill--alert" id="not-found-badge">404 // PAGE NOT FOUND</span>
+        <span class="not-found-copy" id="not-found-copy">Route uncharted. You are listening to coastal dead air.</span>
+        <a class="btn btn-home" id="top-home-btn" href="./">← Back to Earth (Home)</a>
+      </div>
+
+      <div class="telemetry-pills">
+        <div class="lang-switch" role="group" aria-label="Wayfinding language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" title="Español">ES</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" title="日本語">JA</button>
+        </div>
+
+        <div class="archive-counter" aria-label="Logged transmissions discovered">
+          <span class="counter-label" id="logged-label">LOGGED:</span>
+          <strong class="counter-value" id="logged-count">0/6</strong>
+          <span class="sector-pips" id="sector-pips" aria-hidden="true">
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+          </span>
+        </div>
+
+        <button type="button" id="audio-toggle" class="btn btn-audio" aria-pressed="false">
+          <span class="audio-led" aria-hidden="true"></span>
+          <span id="audio-toggle-label">[ SOUND: OFF ]</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container receiver-stage" tabindex="-1">
+    <aside id="route-recovery" class="route-recovery" hidden aria-label="Suggested valid route">
+      <div class="route-recovery-inner">
+        <span class="recovery-badge" id="recovery-badge">CHART RECOVERY</span>
+        <p class="recovery-message" id="route-recovery-text">Did you mean <code>/about</code>?</p>
+        <a class="btn btn-recovery" id="route-recovery-link" href="./#about">[Jump to Signal ↗]</a>
+      </div>
+    </aside>
+
+    <section class="receiver-chassis hardware-unit" aria-labelledby="receiver-heading">
+      <span class="screw screw--tl" aria-hidden="true"></span>
+      <span class="screw screw--tr" aria-hidden="true"></span>
+      <span class="screw screw--bl" aria-hidden="true"></span>
+      <button
+        type="button"
+        id="secret-screw"
+        class="screw screw--br screw-button"
+        aria-label="Inspect loose bottom-right chassis screw"
+        title="Loose chassis screw"
+      ></button>
+
+      <div class="chassis-header">
+        <div class="chassis-id">
+          <h1 id="receiver-heading" class="silkscreen-title">HAX-404 // THE DEAD AIR ARCHIVE</h1>
+          <span class="silkscreen">COASTAL WEATHER &amp; NUMBERS RECEIVER • MODEL DA-404M</span>
+        </div>
+        <div class="origin-plate" title="Broken URL path captured by receiver">
+          <span class="plate-label">SIGNAL ORIGIN:</span>
+          <code class="plate-path" id="signal-origin">/404</code>
+        </div>
+      </div>
+
+      <div class="console-grid">
+        <div class="tuner-column">
+          <div class="telemetry-deck">
+            <div class="freq-readout-box">
+              <span class="micro-label">TUNED CARRIER</span>
+              <div class="nixie-row">
+                <output id="freq-display" class="freq-value" for="freq-tuner">88.1</output>
+                <span class="freq-unit">MHz FM</span>
+              </div>
+              <div class="status-row">
+                <span class="status-led" id="status-led" aria-hidden="true"></span>
+                <span class="tuner-status" id="tuner-status">SCANNING DEAD AIR</span>
+              </div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-header">
+                <span class="micro-label">SIGNAL STRENGTH</span>
+                <span class="micro-label" id="meter-db">-92 dBm</span>
+              </div>
+              <div id="signal-meter" class="signal-meter" role="meter" aria-label="Radio signal strength" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="0 of 5 bars">
+                <span class="led-bar" data-bar="1"></span>
+                <span class="led-bar" data-bar="2"></span>
+                <span class="led-bar" data-bar="3"></span>
+                <span class="led-bar" data-bar="4"></span>
+                <span class="led-bar" data-bar="5"></span>
+              </div>
+              <div class="lock-hold-wrap" aria-hidden="true">
+                <div class="lock-hold-track">
+                  <div class="lock-hold-fill" id="lock-hold-fill"></div>
+                </div>
+                <span class="lock-hold-caption" id="lock-hold-caption">HOLD ±0.2 FM (0.8s) TO RECOVER</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dial-assembly">
+            <div class="dial-glass" aria-hidden="true">
+              <div class="dial-smudge-aux" id="aux-smudge" title="Faint scratched mark at 40.4 MHz"></div>
+              <div class="dial-smudge" id="target-smudge"></div>
+              <div class="dial-ticks" id="dial-ticks"></div>
+              <div class="dial-needle" id="dial-needle"></div>
+            </div>
+
+            <div class="range-track-wrap">
+              <input
+                type="range"
+                id="freq-tuner"
+                class="freq-slider"
+                min="40.0"
+                max="108.0"
+                step="0.1"
+                value="88.1"
+                aria-label="Radio Frequency Tuner"
+              >
+            </div>
+          </div>
+
+          <div class="tuner-controls">
+            <div class="step-controls" role="group" aria-label="Fine frequency step controls">
+              <button type="button" id="step-down" class="btn btn-step" aria-label="Decrease frequency by 0.1 FM">− 0.1</button>
+              <button type="button" id="step-up" class="btn btn-step" aria-label="Increase frequency by 0.1 FM">+ 0.1</button>
+            </div>
+
+            <button type="button" id="auto-tune-btn" class="btn btn-primary btn-autotune">
+              [ AUTO-TUNE TO SIGNAL ]
+            </button>
+
+            <button type="button" id="aux-beacon-btn" class="btn btn-ghost btn-aux" title="Auxiliary 40.4 FM emergency channel (Shortcut: S)">
+              AUX 40.4 [S]
+            </button>
+          </div>
+
+          <div class="scope-bezel">
+            <div class="scope-header">
+              <span class="micro-label">CRT WAVEFORM MONITOR // CH-1</span>
+              <span class="micro-label scope-mode" id="scope-mode">STATIC FLOOR</span>
+            </div>
+            <div class="scope-screen">
+              <canvas id="oscilloscope" width="600" height="170" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="transcript-column">
+          <div class="teletype-bay" id="transcript-panel">
+            <div class="teletype-header">
+              <span class="micro-label">RECOVERED TELETYPE BUFFER</span>
+              <span class="teletype-target-hint" id="target-hint">TARGET BAND: SCAN DIAL FOR WORN MARK</span>
+            </div>
+
+            <div class="lock-stamp-wrap">
+              <div id="lock-stamp" class="ink-stamp" hidden aria-hidden="true">
+                SIGNAL LOCKED — TRANSCRIPT RECOVERED
+              </div>
+            </div>
+
+            <div id="standby-card" class="standby-card">
+              <p class="standby-code">CARRIER STANDBY // HAX-404</p>
+              <h2 class="standby-title" id="standby-title">Sweep the dial to intercept the last broadcast</h2>
+              <p class="standby-copy" id="standby-copy">
+                Look for the worn phosphor smudge along the glass tuning scale, watch the 5-bar meter rise within
+                ±1.5 FM, and hold within ±0.2 FM for 0.8s to recover the transcript—or jump directly back to Earth.
+              </p>
+              <div class="standby-clues">
+                <span><strong>Target Clue:</strong> Look near <span id="band-clue">the FM dial smudge</span></span>
+                <span><strong>Curiosity Note:</strong> Watch <code>40.4 FM</code>, press <code>S</code>, or test the loose screw</span>
+              </div>
+            </div>
+
+            <article id="recovered-card" class="recovered-card" hidden aria-live="off">
+              <header class="recovered-meta">
+                <div>
+                  <span class="meta-kicker" id="tx-sector">SECTOR 01</span>
+                  <h2 class="tx-title" id="tx-title">Transmission Title</h2>
+                </div>
+                <div class="tx-badges">
+                  <span class="tx-badge" id="tx-freq-badge">88.4 FM</span>
+                  <span class="tx-badge tx-badge--time" id="tx-timestamp">1978-11-14 • 03:14 UTC</span>
+                </div>
+              </header>
+
+              <p class="tx-callsign" id="tx-callsign">CALLSIGN</p>
+
+              <div class="tx-body-wrap">
+                <p class="tx-body" id="tx-body"></p>
+              </div>
+
+              <footer class="tx-actions">
+                <button type="button" id="copy-card-btn" class="btn btn-primary btn-copy">
+                  Copy Transmission Card
+                </button>
+                <button type="button" id="save-card-btn" class="btn btn-secondary">
+                  Save Signal Card (.PNG)
+                </button>
+                <a class="btn btn-ghost" href="./#archive">Test Another Route ↗</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <section id="distress-beacon" class="distress-beacon" hidden aria-labelledby="distress-title">
+        <div class="distress-header">
+          <div class="distress-stamp">
+            <span class="rec-dot rec-dot--red" aria-hidden="true"></span>
+            <span>● REC // CLASSIFIED DISTRESS BEACON 40.4</span>
+          </div>
+          <button type="button" id="close-distress-btn" class="btn btn-ghost btn-sm" aria-label="Close distress beacon log">
+            Close [Esc]
+          </button>
+        </div>
+
+        <h2 id="distress-title" class="distress-title">AUX-404 BLACK BOX CARRIER — 04:04 UTC</h2>
+        <p class="distress-meta">STATION WIDE OVERRIDE // CARRIER LOCKED ON 40.400 MHz • ALL COASTAL TOWERS UNRESPONSIVE</p>
+        <blockquote class="distress-log" id="distress-log-text">
+          “This is Night Supervisor Mara Vance at HAX-404 Master Console. At 04:04 UTC every shore relay—K-12,
+          Cape Ashes, Trench Line C, Reel B-09, Sonde-11, and Pilot Cutter Four—stopped acknowledging clock sync
+          simultaneously. The sea level gauges are reading negative altitude, yet salt water is seeping up through the
+          conduit floor. If you drifted off the harbor chart onto an unlisted address, do not wait for dawn. Leave this
+          frequency, keep your browser heading home, and do not answer if the dial calls your name.”
+        </blockquote>
+        <div class="distress-footer">
+          <button type="button" id="copy-distress-btn" class="btn btn-danger-outline btn-sm">
+            Copy Distress Beacon Card
+          </button>
+          <span class="distress-tip">Triggered via <code>40.4 FM</code> or <code>[S]</code> key</span>
+        </div>
+      </section>
+
+      <section id="calibration-drawer" class="calibration-drawer" hidden aria-labelledby="calibration-title">
+        <div class="distress-header">
+          <span class="recovery-badge">TECHNICIAN ACCESS PANEL // UNLOCKED</span>
+          <button type="button" id="close-calibration-btn" class="btn btn-ghost btn-sm">Close Panel</button>
+        </div>
+        <h2 id="calibration-title" class="distress-title">DA-404M Chassis Service Note &amp; Phantom Echoes</h2>
+        <p class="calibration-copy">
+          Behind the loose corner screw lies an etched copper calibration chart left by the station engineer:
+          phantom weather chimes linger near <code>66.6 FM</code>, <code>77.7 FM</code>, and <code>99.9 FM</code>.
+          To collect all six lost coastal transmissions, intercept uncharted paths across sectors
+          <code>88.1–91.3</code>, <code>91.4–94.6</code>, <code>94.7–98.0</code>, <code>98.1–101.3</code>,
+          <code>101.4–104.6</code>, and <code>104.7–107.9 FM</code>.
+        </p>
+      </section>
+
+      <section class="guestbook-bay" aria-labelledby="guestbook-title">
+        <div class="guestbook-head">
+          <div>
+            <span class="micro-label">WAYFARER DISTRESS LOGBOOK // SHARED TELETYPE ROLL</span>
+            <h2 id="guestbook-title" class="guestbook-heading">Leave a Note for the Next Lost Visitor</h2>
+          </div>
+          <span class="guestbook-count" id="guestbook-count">3 ENTRIES LOGGED</span>
+        </div>
+
+        <form id="guestbook-form" class="guestbook-form">
+          <label class="sr-only" for="guest-handle">Callsign (optional)</label>
+          <input
+            id="guest-handle"
+            type="text"
+            maxlength="20"
+            placeholder="Callsign (e.g. voyager-7)"
+            autocomplete="off"
+          >
+          <label class="sr-only" for="guest-note">Message for the next lost visitor</label>
+          <input
+            id="guest-note"
+            type="text"
+            maxlength="140"
+            required
+            placeholder="Leave a signal note for whoever drifts here next (max 140 chars)..."
+            autocomplete="off"
+          >
+          <button type="submit" class="btn btn-secondary btn-sm" id="guestbook-submit">Stamp Logbook</button>
+        </form>
+
+        <ul id="guestbook-list" class="guestbook-list" aria-label="Messages left by previous lost visitors"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a class="btn btn-home" id="bottom-home-btn" href="./">← Back to Earth (Home)</a>
+
+      <nav class="footer-links" aria-label="Valid chart destinations">
+        <a href="./#archive" id="footer-archive">Archive</a>
+        <a href="./#about" id="footer-about">About</a>
+        <a href="./#contact" id="footer-contact">Contact</a>
+      </nav>
+
+      <p class="keyboard-legend">
+        <kbd>←</kbd>/<kbd>→</kbd> Tune • <kbd>Shift</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Coarse •
+        <kbd>A</kbd> Auto-Tune • <kbd>S</kbd> Distress Log • <kbd>M</kbd> Sound
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
